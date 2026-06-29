@@ -54,4 +54,19 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(),db: Session = Depends
 def fetch_current_user(current_user = Depends(auth.get_current_user)):
     return current_user
 
+@router.patch("/update-user-details", response_model = schemas.UserResponse)
+def update_user_details(user_update: schemas.UserUpdate, current_user = Depends(auth.get_current_user), db: Session = Depends(get_db)):
+    user = db.query(model.User).filter(model.User.id == current_user.id).first()
+    if not user:
+        raise HTTPException(
+            status_code = status.HTTP_404_NOT_FOUND,
+            detail = "User not found"
+        )
+    update_data = user_update.dict(exclude_unset = True)
+    for key, value in update_data.items():
+        setattr(user,key,value)
+    db.commit()
+    db.refresh(user)
+    return user
+
 

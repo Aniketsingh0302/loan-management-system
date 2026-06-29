@@ -106,3 +106,15 @@ class PaymentResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+##########User Update Schema#################################
+class UserUpdate(BaseModel):
+    customer_name: Optional[str] = None
+    phone_number: Optional[str] = None
+    marital_status: Optional[MaritalStatus] = None
+    spouse_name: Optional[str] = None
+    spouse_phone_number: Optional[str] = None
+    employment_status: Optional[EmploymentStatus] = None
+    annual_income:Optional[float] = None
+    credit_score: Optional[int] = None
+     
